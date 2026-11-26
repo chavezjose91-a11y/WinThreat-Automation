@@ -1,0 +1,4 @@
+# WinThreat-Automation Version 1.0
+# Python 3.13
+# No external Python packages required.
+# All dependencies are included in the Python standard library.
