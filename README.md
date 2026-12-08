@@ -164,7 +164,7 @@ Jose Chavez
 
 National University
 
-CYB 333 - Python Programming
+CYB 333 - Security Automation
 
 ## Version
 
