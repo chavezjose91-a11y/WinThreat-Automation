@@ -130,6 +130,13 @@ and automated test design.
 The application was executed and validated locally
 using Visual Studio Code and Windows PowerShell.
 
+## Security Considerations
+
+- All sample logs are synthetic; no real usernames, hosts, or credentials are included.
+- The tool needs no API keys or secrets. `.env` files and raw `.evtx` exports are
+  excluded by `.gitignore` so sensitive data is never committed.
+- Generated reports (`reports/*.csv`) are also excluded from version control.
+
 ## Limitations
 
 This version uses simulated CSV security logs for
