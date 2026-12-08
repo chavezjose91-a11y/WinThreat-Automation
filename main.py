@@ -1,11 +1,16 @@
+"""Entry point for WinThreat-Automation.
+
+Runs the full workflow: load logs, apply detection rules, write the CSV
+report, and print a summary. Returns exit code 0 on success and 1 on failure.
+"""
 from datetime import datetime
 from log_parser import load_windows_logs, load_sysmon_logs
 from detection_rules import analyze_events
 from report_generator import generate_report, print_summary
 
 
-# Display the application banner
 def display_banner():
+    """Display the application banner."""
     print("=" * 60)
     print("           WINTHREAT-AUTOMATION")
     print("     Windows Security Threat Detection Tool")
@@ -14,8 +19,8 @@ def display_banner():
     print(f"Scan started: {datetime.now():%Y-%m-%d %H:%M:%S}")
 
 
-# Execute the security analysis workflow
 def main():
+    """Execute the security analysis workflow."""
     display_banner()
 
     try:

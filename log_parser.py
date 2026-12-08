@@ -1,4 +1,5 @@
-
+"""Load exported Windows Security and Sysmon CSV logs into dictionaries.
+"""
 import csv
 from pathlib import Path
 
@@ -8,8 +9,8 @@ BASE_DIR = Path(__file__).resolve().parent
 LOG_DIR = BASE_DIR / "sample_logs"
 
 
-# Read security events from a CSV file
 def read_logs(file_path):
+    """Read security events from a CSV file."""
     events = []
 
     try:
@@ -30,13 +31,13 @@ def read_logs(file_path):
     return events
 
 
-# Load Windows Security events
 def load_windows_logs():
+    """Load Windows Security events."""
     return read_logs(LOG_DIR / "windows_security.csv")
 
 
-# Load Sysmon events
 def load_sysmon_logs():
+    """Load Sysmon events."""
     return read_logs(LOG_DIR / "sysmon_events.csv")
 
 

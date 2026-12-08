@@ -1,3 +1,5 @@
+"""Unit tests for parsing, detection, reporting, and error handling.
+"""
 import unittest
 import csv
 from collections import Counter
@@ -29,21 +31,21 @@ class TestWinThreatAutomation(unittest.TestCase):
         cls.windows_events = load_windows_logs()
         cls.sysmon_events = load_sysmon_logs()
 
-    # Test 1: Windows Security log parsing
     def test_windows_log_parsing(self):
+        """Windows Security log parsing."""
         self.assertEqual(len(self.windows_events), 10)
 
-    # Test 2: Sysmon log parsing
     def test_sysmon_log_parsing(self):
+        """Sysmon log parsing."""
         self.assertEqual(len(self.sysmon_events), 10)
 
-    # Test 3: Failed authentication detection
     def test_failed_logins(self):
+        """Failed authentication detection."""
         alerts = detect_failed_logins(self.windows_events)
         self.assertEqual(len(alerts), 6)
 
-    # Test 4: Brute-force detection
     def test_brute_force(self):
+        """Brute-force detection."""
         alerts = detect_brute_force(self.windows_events)
 
         self.assertEqual(len(alerts), 1)
@@ -53,23 +55,23 @@ class TestWinThreatAutomation(unittest.TestCase):
             "192.168.1.50"
         )
 
-    # Test 5: Suspicious process detection
     def test_suspicious_processes(self):
+        """Suspicious process detection."""
         alerts = detect_suspicious_processes(
             self.sysmon_events
         )
         self.assertEqual(len(alerts), 3)
 
-    # Test 6: Combined threat detection
     def test_total_alerts(self):
+        """Combined threat detection."""
         alerts = analyze_events(
             self.windows_events,
             self.sysmon_events
         )
         self.assertEqual(len(alerts), 10)
 
-    # Test 7: Severity classification
     def test_severity_classification(self):
+        """Severity classification."""
         alerts = analyze_events(
             self.windows_events,
             self.sysmon_events
@@ -83,20 +85,20 @@ class TestWinThreatAutomation(unittest.TestCase):
         self.assertEqual(counts["MEDIUM"], 3)
         self.assertEqual(counts["LOW"], 6)
 
-    # Test 8: Missing file error handling
     def test_missing_file(self):
+        """Missing file error handling."""
         with TemporaryDirectory() as directory:
             missing_file = Path(directory) / "missing.csv"
             events = read_logs(missing_file)
             self.assertEqual(events, [])
 
-    # Test 9: Empty event detection
     def test_empty_events(self):
+        """Empty event detection."""
         alerts = analyze_events([], [])
         self.assertEqual(alerts, [])
 
-    # Test 10: Automated report generation
     def test_report_generation(self):
+        """Automated report generation."""
         alerts = analyze_events(
             self.windows_events,
             self.sysmon_events
@@ -120,8 +122,8 @@ class TestWinThreatAutomation(unittest.TestCase):
 
                 self.assertEqual(len(rows), 10)
 
-    # Test 11: Application error handling
     def test_application_missing_logs(self):
+        """Application error handling."""
         with patch(
             "main.load_windows_logs",
             return_value=[]

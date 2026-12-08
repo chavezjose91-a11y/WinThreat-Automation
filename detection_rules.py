@@ -1,10 +1,15 @@
+"""Detection rules that turn parsed events into severity-rated alerts.
+
+Rules map to MITRE ATT&CK: T1110 (Brute Force), T1059.001 (PowerShell),
+T1140 (Deobfuscate/Decode Files), and T1218.005 (Mshta).
+"""
 from collections import defaultdict, deque
 from datetime import datetime, timedelta
 from log_parser import load_windows_logs, load_sysmon_logs
 
 
-# Create a standardized security alert
 def create_alert(event, severity, rule, details):
+    """Create a standardized security alert."""
     return {
         "timestamp": event["timestamp"],
         "event_id": event["event_id"],
@@ -17,8 +22,8 @@ def create_alert(event, severity, rule, details):
     }
 
 
-# Rule 1: Detect failed authentication attempts
 def detect_failed_logins(events):
+    """Detect failed authentication attempts."""
     alerts = []
 
     for event in events:
@@ -33,8 +38,21 @@ def detect_failed_logins(events):
     return alerts
 
 
-# Rule 2: Detect potential brute-force attacks
 def detect_brute_force(events, threshold=5, minutes=5):
+    """Detect potential brute-force attacks.
+
+    Tracks failed logons (Event ID 4625) per source IP in a sliding time
+    window and raises one HIGH alert when the count reaches ``threshold``
+    within ``minutes``, so repeated failures do not flood the analyst.
+
+    Args:
+        events: Parsed Windows Security events.
+        threshold: Failed logons from one IP needed to trigger an alert.
+        minutes: Length of the sliding window in minutes.
+
+    Returns:
+        A list of HIGH-severity alert dictionaries.
+    """
     alerts = []
     attempts = defaultdict(deque)
     window = timedelta(minutes=minutes)
@@ -68,8 +86,8 @@ def detect_brute_force(events, threshold=5, minutes=5):
     return alerts
 
 
-# Rule 3: Detect suspicious process execution
 def detect_suspicious_processes(events):
+    """Detect suspicious process execution."""
     alerts = []
 
     for event in events:
@@ -101,8 +119,8 @@ def detect_suspicious_processes(events):
     return alerts
 
 
-# Combine all detection rules
 def analyze_events(windows_events, sysmon_events):
+    """Combine all detection rules."""
     alerts = []
 
     alerts.extend(detect_failed_logins(windows_events))

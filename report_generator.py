@@ -1,3 +1,5 @@
+"""Write security alerts to a CSV report and print a severity summary.
+"""
 import csv
 from pathlib import Path
 from collections import Counter
@@ -10,8 +12,8 @@ BASE_DIR = Path(__file__).resolve().parent
 REPORT_DIR = BASE_DIR / "reports"
 
 
-# Generate a CSV report containing security alerts
 def generate_report(alerts):
+    """Generate a CSV report containing security alerts."""
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
 
     report_path = REPORT_DIR / "security_alerts.csv"
@@ -51,8 +53,8 @@ def generate_report(alerts):
         return None
 
 
-# Display a summary of detected security alerts
 def print_summary(alerts):
+    """Display a summary of detected security alerts."""
     severity_counts = Counter(
         alert["severity"] for alert in alerts
     )
